@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoidChat — چت سراسری</title>
+<style>
+:root{--bg:#090d1b;--panel:#11182b;--panel2:#1a2540;--text:#f4f6ff;--muted:#9ba8c5;--line:#ffffff18;--accent:#8b5cf6;--bubble:#1b2945}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#6536bd38,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}
+.shell{height:100vh;max-width:1450px;margin:auto;padding:14px;display:grid;grid-template-columns:270px 1fr;gap:14px}
+.side,.main,.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 70px #0004}.side{padding:20px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:bold}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#22d3ee);font-size:23px}.status{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:14px}.status b{font-size:22px;display:block;margin-bottom:4px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.rules{font-size:12px;line-height:2;color:var(--muted)}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}
+.main{min-height:0;display:flex;flex-direction:column;overflow:hidden}.top{padding:16px 21px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.top h2{font-size:17px;margin:0}.online{font-size:12px;color:#4ade80}.feed{flex:1;overflow:auto;padding:22px clamp(12px,5vw,70px);display:flex;flex-direction:column;gap:14px}.empty{text-align:center;margin:auto;color:var(--muted);line-height:2}.msg{display:flex;gap:9px;max-width:85%;align-items:flex-start}.msg.mine{align-self:flex-start;flex-direction:row-reverse}.msg.other{align-self:flex-end}.avatar{width:34px;height:34px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--panel2)}.bubble{background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:10px 13px;line-height:1.8;overflow-wrap:anywhere;min-width:100px}.mine .bubble{background:linear-gradient(135deg,#673fc2,#394eae);border:0}.meta{display:flex;gap:10px;align-items:center;font-size:11px;color:#c5cde0;margin-bottom:4px}.meta .name{font-weight:bold}.body{white-space:pre-wrap;font-size:14px}.media{display:block;max-width:min(360px,60vw);max-height:300px;border-radius:12px;margin-top:8px}.report{border:0;background:transparent;color:#fca5a5;font-size:11px;padding:3px 0;margin-top:5px}.composer-wrap{border-top:1px solid var(--line);padding:13px clamp(12px,5vw,70px) 17px}.composer{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:9px}.composer input[type=text]{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:9px}.btn{border:0;border-radius:11px;padding:10px 14px;background:linear-gradient(135deg,#8b5cf6,#4f46e5);font-weight:bold}.attach{background:#293654;border:1px solid var(--line);padding:10px 12px;border-radius:11px}.file-name{font-size:11px;color:var(--muted);padding:5px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.card{width:min(440px,100%);padding:30px}.card h1{margin:0 0 8px}.card p{line-height:1.9;color:var(--muted);font-size:13px}.field{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0b1325;color:var(--text);outline:0;margin:8px 0}.check{font-size:12px;color:var(--muted);line-height:1.8;display:flex;gap:8px;margin:12px 0}.notice{font-size:11px;color:#fbbf24;line-height:1.8;margin-top:12px}
+@media(max-width:720px){.shell{grid-template-columns:1fr;padding:6px;gap:6px}.side{display:none}.main{border-radius:16px}.feed{padding:15px 9px}.msg{max-width:96%}.top{padding:13px}.media{max-width:65vw}}
+</style></head>
+<body>
+<section id="login" class="login-wrap"><div class="card">
+ <div class="brand"><div class="logo">✦</div>VoidChat</div>
+ <h1 style="margin-top:22px">به چت سراسری خوش اومدی</h1>
+ <p>یک نام نمایشی انتخاب کن تا وارد اتاق عمومی همه کاربران بشی.</p>
+ <input id="displayName" class="field" maxlength="24" placeholder="نام نمایشی تو">
+ <label class="check"><input id="acceptRules" type="checkbox"> می‌دونم پیام‌ها و فایل‌هایی که می‌فرستم در اتاق عمومی برای همه قابل دیدنه. اطلاعات شخصی، شماره تماس، آدرس یا عکس خصوصی نمی‌فرستم و قوانین احترام رو رعایت می‌کنم.</label>
+ <button id="join" class="btn" style="width:100%">ورود به VoidChat</button>
+ <div id="loginError" class="notice"></div>
+ <div class="notice">این اتاق عمومی است؛ فقط با افرادی گفتگو کن که نمی‌شناسی‌شان با احتیاط. فایل‌های ارسالی برای دیگران قابل مشاهده‌اند.</div>
+</div></section>
+<section id="chat" class="shell hidden">
+ <aside class="side"><div class="brand"><div class="logo">✦</div>VoidChat</div>
+  <div class="status"><b id="onlineCount">۰</b><span class="muted" id="onlineLabel">کاربر آنلاین</span></div>
+  <div><strong>🌍 اتاق عمومی</strong><p class="muted">همه کاربران در همین اتاق با هم گفتگو می‌کنند.</p></div>
+  <div class="rules"><b>یادآوری امنیتی</b><br>• اطلاعات شخصی منتشر نکن.<br>• فایل ناشناس را دانلود نکن.<br>• محتوای نامناسب را گزارش کن.<br>• این نسخه پیام خصوصی ندارد.</div>
+  <div class="side-foot muted">VoidChat • نسخه آزمایشی<br><button id="leave" class="attach" style="margin-top:10px">خروج از چت</button></div>
+ </aside>
+ <main class="main"><header class="top"><div><h2>🌐 گفت‌وگوی سراسری</h2><span class="muted">یک اتاق برای همه</span></div><div class="online">● <span id="topCount">۰</span> آنلاین</div></header>
+  <div id="feed" class="feed"><div class="empty">💬<br>هنوز پیامی نیست.<br>اولین پیام رو بفرست!</div></div>
+  <div class="composer-wrap"><div class="composer"><label class="attach" for="upload" title="ارسال عکس یا ویدیو">＋</label><input id="upload" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" hidden><input id="message" type="text" maxlength="1200" placeholder="پیامت رو برای همه بنویس..."><button id="send" class="btn">ارسال</button></div><div id="fileName" class="file-name">عکس یا ویدیو: حداکثر ۱۵ مگابایت</div></div>
+ </main>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let sb,sessionUser=null,channel=null,chosenFile=null,sending=false;
+const MAX_FILE=15*1024*1024;
+const faDigits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function error(t){$('loginError').textContent=t}
+function updateOnline(){if(!channel)return;const state=channel.presenceState();const ids=new Set(Object.values(state).flat().map(x=>x.user_id));const count=ids.size;$('onlineCount').textContent=faDigits(count);$('topCount').textContent=faDigits(count)}
+function safeText(s){return String(s??'')}
+function addMessage(m){
+ const empty=$('feed').querySelector('.empty');if(empty)empty.remove();
+ const row=document.createElement('article');row.className='msg '+(m.user_id===sessionUser.id?'mine':'other');
+ const av=document.createElement('div');av.className='avatar';av.textContent='✦';
+ const box=document.createElement('div');box.className='bubble';
+ const meta=document.createElement('div');meta.className='meta';
+ const name=document.createElement('span');name.className='name';name.textContent=m.display_name||'کاربر';
+ const time=document.createElement('span');time.textContent=new Date(m.created_at||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ meta.append(name,time);box.append(meta);
+ if(m.body){const body=document.createElement('div');body.className='body';body.textContent=m.body;box.append(body)}
+ if(m.file_url){
+  let el;if((m.file_type||'').startsWith('image/')){el=document.createElement('img');el.alt='تصویر ارسالی';}
+  else{el=document.createElement('video');el.controls=true;el.playsInline=true;}
+  el.src=m.file_url;el.className='media';box.append(el);
+ }
+ if(m.user_id!==sessionUser.id){const report=document.createElement('button');report.className='report';report.textContent='گزارش پیام';report.onclick=()=>reportMessage(m.id);box.append(report)}
+ row.append(av,box);$('feed').append(row);$('feed').scrollTop=$('feed').scrollHeight;
+}
+async function loadMessages(){
+ const {data,error:err}=await sb.from('messages').select('*').order('created_at',{ascending:true}).limit(100);
+ if(err){console.error(err);return}
+ $('feed').innerHTML='';if(!data.length){$('feed').innerHTML='<div class="empty">💬<br>هنوز پیامی نیست.<br>اولین پیام رو بفرست!</div>';return}
+ data.forEach(addMessage);
+}
+async function joinRoom(){
+ channel=sb.channel('voidchat-global',{config:{presence:{key:sessionUser.id}}});
+ channel.on('presence',{event:'sync'},updateOnline);
+ channel.subscribe(async status=>{if(status==='SUBSCRIBED'){await channel.track({user_id:sessionUser.id,online_at:new Date().toISOString()});updateOnline()}});
+}
+async function sendMessage(){
+ if(sending)return;
+ const body=$('message').value.trim();if(!body&&!chosenFile)return;
+ sending=true;$('send').disabled=true;
+ try{
+  let file_url=null,file_type=null;
+  if(chosenFile){
+   const ext=(chosenFile.name.split('.').pop()||'file').toLowerCase().replace(/[^a-z0-9]/g,'');
+   const path=`${sessionUser.id}/${crypto.randomUUID()}.${ext}`;
+   const {error:upErr}=await sb.storage.from('chat-media').upload(path,chosenFile,{contentType:chosenFile.type,upsert:false});
+   if(upErr)throw upErr;
+   const {data}=sb.storage.from('chat-media').getPublicUrl(path);file_url=data.publicUrl;file_type=chosenFile.type;
+  }
+  const {error:insErr}=await sb.from('messages').insert({user_id:sessionUser.id,display_name:localStorage.getItem('voidchat_name'),body,file_url,file_type});
+  if(insErr)throw insErr;
+  $('message').value='';chosenFile=null;$('upload').value='';$('fileName').textContent='عکس یا ویدیو: حداکثر ۱۵ مگابایت';
+ }catch(e){alert('ارسال انجام نشد: '+(e.message||'خطای نامشخص'))}
+ finally{$('send').disabled=false;sending=false}
+}
+async function reportMessage(id){
+ const reason=prompt('دلیل گزارش را کوتاه بنویس:');if(!reason)return;
+ const {error:err}=await sb.from('reports').insert({message_id:id,reporter_id:sessionUser.id,reason:reason.slice(0,300)});
+ alert(err?'ثبت گزارش انجام نشد.':'گزارش ثبت شد. ممنون که کمک می‌کنی.');
+}
+async function start(){
+ if(!window.supabase||!window.VOIDCHAT_CONFIG||!VOIDCHAT_CONFIG.url||!VOIDCHAT_CONFIG.anonKey||VOIDCHAT_CONFIG.anonKey.includes('YOUR_')){error('ابتدا آدرس پروژه و کلید عمومی Supabase را در فایل config.js وارد کن. راهنما در README است.');return}
+ if(!$('acceptRules').checked){error('برای ورود، قوانین اتاق عمومی را تأیید کن.');return}
+ const name=$('displayName').value.trim();if(name.length<2){error('نام نمایشی باید حداقل ۲ حرف داشته باشد.');return}
+ localStorage.setItem('voidchat_name',name);
+ sb=window.supabase.createClient(VOIDCHAT_CONFIG.url,VOIDCHAT_CONFIG.anonKey);
+ const {data,error:authErr}=await sb.auth.signInAnonymously();
+ if(authErr){error('ورود ناموفق بود: '+authErr.message+' — ورود ناشناس را در تنظیمات Supabase فعال کن.');return}
+ sessionUser=data.user;
+ $('login').classList.add('hidden');$('chat').classList.remove('hidden');
+ await loadMessages();await joinRoom();
+ sb.channel('public:messages').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>addMessage(payload.new)).subscribe();
+}
+$('join').onclick=start;$('send').onclick=sendMessage;
+$('message').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendMessage()}});
+$('upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!(/^image\//.test(f.type)||['video/mp4','video/webm','video/quicktime'].includes(f.type))){alert('فقط عکس یا ویدیوی MP4، WebM و MOV مجاز است.');e.target.value='';return}if(f.size>MAX_FILE){alert('حجم فایل باید کمتر از ۱۵ مگابایت باشد.');e.target.value='';return}chosenFile=f;$('fileName').textContent=f.name});
+$('leave').onclick=async()=>{if(channel)await sb.removeChannel(channel);sessionUser=null;$('chat').classList.add('hidden');$('login').classList.remove('hidden')};
+</script></body></html>
